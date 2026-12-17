@@ -1,0 +1,10 @@
+# 비밀값
+.env
+.env.*
+*.pem
+*.key
+# 내 컴퓨터에서만 쓰는 것
+.claude/
+.vercel/
+__pycache__/
+*.pyc

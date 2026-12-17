@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내 사주를 채워 줄 강한 종목</title>
+<meta name="description" content="재미로 보는 사주 오행과 실제 코스피 상대강도(RS) 점수를 이어 봅니다.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath fill='%232c9a57' d='M0 0h2v10H0z'/%3E%3Cpath fill='%23de4339' d='M2 0h2v10H2z'/%3E%3Cpath fill='%23f3b90c' d='M4 0h2v10H4z'/%3E%3Cpath fill='%238a929c' d='M6 0h2v10H6z'/%3E%3Cpath fill='%232d6cdf' d='M8 0h2v10H8z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="saekdong" aria-hidden="true"></div>
+
+<header class="wrap top">
+  <h1>내 사주에 부족한 기운,<br>어떤 종목이 채워 줄까?</h1>
+  <p>태어난 날을 넣으면 오행을 세어 보고, 부족한 오행과 짝지은 업종에서 요즘 힘센 코스피 종목을 보여드려요.</p>
+</header>
+
+<main>
+  <form id="form" class="wrap form" novalidate>
+    <label class="field"><span>이름</span>
+      <input id="name" type="text" maxlength="10" autocomplete="off" placeholder="자랑 카드에 들어가요"></label>
+
+    <fieldset class="field">
+      <legend>태어난 날</legend>
+      <div class="seg">
+        <label><input type="radio" name="cal" value="solar" checked><span>양력</span></label>
+        <label><input type="radio" name="cal" value="lunar"><span>음력</span></label>
+      </div>
+      <div class="ymd">
+        <label><input id="y" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="1990" aria-label="태어난 연도"><span>년</span></label>
+        <label><input id="m" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="5" aria-label="태어난 달"><span>월</span></label>
+        <label><input id="d" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="21" aria-label="태어난 날"><span>일</span></label>
+      </div>
+      <label class="check" id="leapRow" hidden><input id="leap" type="checkbox"> 윤달에 태어났어요</label>
+    </fieldset>
+
+    <div class="field">
+      <label for="time">태어난 시간</label>
+      <input id="time" type="time">
+      <label class="check"><input id="noTime" type="checkbox"> 시간을 몰라요</label>
+    </div>
+
+    <p id="error" class="error" role="alert" hidden></p>
+    <button id="go" class="primary" type="submit">내 오행 보기</button>
+    <p class="hint">입력한 내용은 이 화면 안에서만 계산하고 어디에도 보내지 않아요.</p>
+  </form>
+
+  <div id="result" hidden>
+    <section class="fun" aria-labelledby="sajuTitle">
+      <div class="wrap">
+        <p class="tag tag-fun">재미로 보는 거예요</p>
+        <h2 id="sajuTitle" tabindex="-1"></h2>
+        <p id="birthLine" class="sub"></p>
+        <div id="pillars" class="pillars"></div>
+        <h3>오행이 몇 개씩 있을까?</h3>
+        <div id="bars" class="bars"></div>
+        <p id="lack" class="lack"></p>
+
+        <h3>오행과 업종은 이렇게 짝지었어요</h3>
+        <p class="sub">오행의 이미지에 맞춰 이 사이트가 정한 짝이에요. 정답이 있는 건 아니고, 주가와도 관계없어요.</p>
+        <div id="mapping" class="mapping"></div>
+      </div>
+    </section>
+
+    <section class="real" aria-labelledby="stockTitle">
+      <div class="wrap">
+        <p class="tag tag-real">여기부터는 실제 주식 데이터</p>
+        <h2 id="stockTitle"></h2>
+        <div id="source" class="source"></div>
+        <p class="sub">체력 점수(RS)는 최근 1년 주가가 다른 코스피 종목보다 얼마나 많이 올랐는지를 1~99점으로 매긴 순위예요. 최근 3개월을 더 크게 쳐요. 지난 성적일 뿐, 앞으로 오른다는 뜻은 아니에요.</p>
+        <a class="jump" href="#brag">자랑 카드 바로 가기</a>
+        <div id="stocks"></div>
+      </div>
+    </section>
+
+    <section id="brag" class="fun brag" aria-labelledby="bragTitle">
+      <div class="wrap">
+        <h2 id="bragTitle">단톡방에 자랑하기</h2>
+        <img id="card" alt="" width="1080" height="1350">
+        <div class="actions">
+          <button id="save" class="primary" type="button">그림으로 저장</button>
+          <button id="copy" class="secondary" type="button">링크 복사</button>
+        </div>
+        <p class="hint">저장이 안 되면 그림을 길게 눌러 저장하세요. 링크에는 이름과 생일이 들어가지 않아요.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="wrap foot">
+  <p>사주는 재미로 보는 것이고, 이 사이트는 투자를 권하지 않아요.</p>
+  <p>사주 계산 <a href="https://github.com/golbin/ssaju" target="_blank" rel="noopener">ssaju</a> (MIT) ·
+     음력 변환 한국천문연구원 기준 ·
+     점수 <a href="https://dalinaum.github.io/rs/" target="_blank" rel="noopener">달리나음의 코스피 상대 강도</a> ·
+     업종 <a href="https://github.com/FinanceData/FinanceDataReader" target="_blank" rel="noopener">FinanceDataReader</a> KRX-DESC</p>
+</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="vendor/ssaju.js"></script>
+<script src="lunar.js"></script>
+<script src="mapping.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
